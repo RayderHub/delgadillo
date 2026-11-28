@@ -1,7 +1,7 @@
 importScripts('/src/js/idb.js');
 importScripts('/src/js/utility.js');
 
-var CACHE_STATIC_NAME = 'static-v17';
+var CACHE_STATIC_NAME = 'static-v18';
 var CACHE_DYNAMIC_NAME = 'dynamic-v6';
 var STATIC_FILES = [
   '/',
@@ -13,6 +13,7 @@ var STATIC_FILES = [
   '/src/images/post-default.jpg',
   '/src/js/app.js',
   '/src/js/feed.js',
+  '/src/js/feed.js?v=3',
   '/src/js/idb.js',
   '/src/css/app.css',
   '/src/css/feed.css',
@@ -25,6 +26,7 @@ var STATIC_FILES = [
 
 self.addEventListener('install', function(event) {
   console.log('[Service Worker] Installing Service Worker ...', event);
+  self.skipWaiting();
 
   event.waitUntil(
     caches.open(CACHE_STATIC_NAME)
@@ -62,6 +64,9 @@ self.addEventListener('activate', function(event) {
         );
       })
   );
+
+  return self.clients.claim();
+});
 
   return self.clients.claim();
 });
